@@ -451,7 +451,7 @@ export default function HomePage() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            © 2024 DevLaunch. All rights reserved.
+            © 2024 SaaSpark. All rights reserved.
           </motion.p>
           <motion.div
             className="flex items-center gap-2 text-white/40 text-sm"

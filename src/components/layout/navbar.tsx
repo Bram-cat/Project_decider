@@ -55,7 +55,7 @@ export function Navbar() {
               <div className="relative overflow-hidden rounded-2xl">
                 <Image
                   src="/Gemini_Generated_Image_luj7yluj7yluj7yl.png"
-                  alt="DevLaunch Logo"
+                  alt="SaaSpark Logo"
                   width={50}
                   height={50}
                   className="rounded-2xl"
@@ -71,7 +71,7 @@ export function Navbar() {
                 className="text-white text-xl font-medium tracking-tight hidden sm:block"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
-                DevLaunch
+                SaaSpark
               </motion.span>
             </motion.div>
           </Link>

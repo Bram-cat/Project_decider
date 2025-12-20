@@ -3,9 +3,9 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DevLaunch - Turn Your GitHub Into Revenue",
+  title: "SaaSpark - Turn Your Skills Into Revenue",
   description:
-    "Analyze your GitHub profile and discover monetizable Micro-SaaS ideas tailored to your skills.",
+    "Select your tech stack and discover monetizable Micro-SaaS ideas tailored to your skills. Powered by AI.",
 };
 
 export default function RootLayout({

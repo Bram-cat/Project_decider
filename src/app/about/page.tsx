@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/navbar";
 
@@ -120,6 +121,51 @@ export default function AboutPage() {
             </motion.p>
           </motion.div>
 
+          {/* Hero Image Section */}
+          <motion.div
+            className="relative mb-32 rounded-3xl overflow-hidden border border-white/10"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="relative aspect-[16/9] w-full">
+              <Image
+                src="/hero image.png"
+                alt="SaaSpark Platform"
+                fill
+                className="object-cover"
+                priority
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+              {/* Text overlay */}
+              <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+                <motion.h2
+                  className="text-3xl md:text-4xl text-white font-normal mb-3"
+                  style={{ fontFamily: "'BespokeSlab', serif" }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 }}
+                >
+                  Built for Developers, by Developers
+                </motion.h2>
+                <motion.p
+                  className="text-white/60 text-lg max-w-2xl"
+                  style={{ fontFamily: "'BespokeSlab', serif" }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 }}
+                >
+                  We understand the journey from code to commerce. SaaSpark helps you find the perfect product-market fit using your existing skills.
+                </motion.p>
+              </div>
+            </div>
+          </motion.div>
+
           {/* Mission Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-32">
             <motion.div
@@ -151,7 +197,7 @@ export default function AboutPage() {
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 We believe every developer has the potential to build something
-                meaningful. DevLaunch bridges the gap between technical expertise
+                meaningful. SaaSpark bridges the gap between technical expertise
                 and entrepreneurial vision, helping you discover SaaS opportunities
                 that align perfectly with your skillset.
               </p>
@@ -280,7 +326,7 @@ export default function AboutPage() {
                 transition={{ delay: 0.3 }}
               >
                 Join developers who&apos;ve discovered their next profitable
-                project with DevLaunch.
+                project with SaaSpark.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -322,7 +368,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            © 2024 DevLaunch. All rights reserved.
+            © 2024 SaaSpark. All rights reserved.
           </motion.p>
           <motion.div
             className="flex items-center gap-2 text-white/40 text-sm"

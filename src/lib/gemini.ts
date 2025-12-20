@@ -12,7 +12,8 @@ export async function generateProjectIdeas(
   githubUsername?: string,
   githubData?: string
 ): Promise<ProjectIdea[]> {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  // Use gemini-2.0-flash or gemini-1.5-pro as fallback
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const prompt = `You are an expert Micro-SaaS and Software-as-a-Service product strategist. Based on the following developer profile, suggest 5 MONETIZABLE SaaS (Software as a Service) project ideas they can realistically build.
 
@@ -94,7 +95,7 @@ Return your response as a valid JSON array with this exact structure (no markdow
 export async function generateProjectAssets(
   idea: ProjectIdea
 ): Promise<ProjectAssets> {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
   const prompt = `You are a senior full-stack developer helping bootstrap a Micro-SaaS project.
 
@@ -169,8 +170,8 @@ export async function generateMockupImage(
   idea: ProjectIdea
 ): Promise<string | null> {
   try {
-    // Use Gemini's Imagen model for image generation
-    const model = genAIImage.getGenerativeModel({ model: "gemini-1.5-flash" });
+    // Use Gemini's model for description generation
+    const model = genAIImage.getGenerativeModel({ model: "gemini-2.0-flash" });
 
     const prompt = `Create a detailed description of a modern SaaS dashboard UI mockup for "${idea.title}".
 
