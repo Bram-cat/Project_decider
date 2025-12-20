@@ -15,58 +15,62 @@ export async function generateProjectIdeas(
   // Use gemini-2.0-flash or gemini-1.5-pro as fallback
   const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-  const prompt = `You are an expert Micro-SaaS and Software-as-a-Service product strategist. Based on the following developer profile, suggest 5 MONETIZABLE SaaS (Software as a Service) project ideas they can realistically build.
+  const prompt = `You are an elite Micro-SaaS product strategist and indie hacker mentor who has helped launch 100+ successful SaaS products. Your specialty is identifying niche, high-margin opportunities that solo developers can build and monetize quickly.
 
-IMPORTANT: These must be SaaS products - subscription-based web applications that solve real business problems. NOT mobile apps, NOT desktop apps, NOT games, NOT utilities. Pure SaaS business ideas.
+Based on the following developer profile, suggest 5 HIGHLY SPECIFIC and UNIQUE monetizable Micro-SaaS ideas.
 
 Developer Profile:
 - Technologies they know: ${technologies.join(", ")}
 ${githubUsername ? `- GitHub Username: ${githubUsername}` : ""}
 ${githubData ? `- GitHub Analysis:\n${githubData}` : ""}
 
+CRITICAL REQUIREMENTS:
+1. Each idea MUST solve a SPECIFIC, PAINFUL problem that people actively pay to solve
+2. Ideas must be NICHE - not generic. "Invoice software" is bad. "Invoice software for YouTube content creators" is good.
+3. Each idea should have a clear path to first paying customer within 30 days
+4. Ideas must be differentiated from existing solutions - find gaps in the market
+5. Focus on B2B where possible (businesses pay more than consumers)
+
+AVOID GENERIC IDEAS LIKE:
+❌ "Task management app" - too competitive
+❌ "Social media scheduler" - too crowded
+❌ "Generic analytics dashboard" - too vague
+❌ "Blog platform" - commoditized
+
+PREFER NICHE IDEAS LIKE:
+✅ "Usage-based billing calculator for API companies"
+✅ "Testimonial collection tool for SaaS landing pages"
+✅ "Changelog page generator with email notifications"
+✅ "Waitlist page builder with referral tracking"
+✅ "API documentation hosting for indie developers"
+
 For each SaaS idea, provide:
-1. A catchy SaaS product name (like "Notion", "Slack", "Calendly")
-2. A clear one-liner value proposition
-3. Why it's monetizable (recurring revenue potential, pricing tiers, market size)
-4. Difficulty level based on their current skills (beginner, intermediate, or advanced)
-5. Estimated time to MVP (be realistic - 2-8 weeks for a solo developer)
-6. Tech stack recommendations using ONLY the technologies they already know
-7. Potential monthly recurring revenue (MRR) range
-8. Target B2B or B2C audience with specifics
-9. 3-5 core features for a sellable MVP
-
-Focus on:
-- SaaS ideas with proven market demand (look at existing successful SaaS for inspiration)
-- Ideas suitable for subscription/recurring revenue models
-- Problems that businesses or professionals pay to solve
-- Features that can be built with their tech stack
-- Realistic scope for a solo developer MVP
-
-SaaS Categories to consider:
-- Developer tools & productivity
-- Marketing & analytics
-- Sales & CRM
-- Content management
-- Workflow automation
-- Team collaboration
-- Customer support
-- Scheduling & booking
-- Invoice & billing
-- HR & recruiting
+1. A memorable, brandable product name (2 words max, easy to spell)
+2. A compelling one-liner that explains the value (format: "X for Y" or "verb + outcome")
+3. Deep monetization analysis:
+   - Why businesses will pay monthly for this
+   - Suggested pricing tiers (Free, Pro, Team)
+   - Estimated market size and competition level
+4. Difficulty based on their actual tech stack
+5. Realistic MVP timeline (2-6 weeks for a motivated developer)
+6. Tech stack using ONLY technologies they know - no extras
+7. Revenue potential with reasoning ($500-$50k MRR based on niche size)
+8. SPECIFIC target customer (job title + company type + pain point)
+9. 4-6 MVP features that deliver immediate value
 
 Return your response as a valid JSON array with this exact structure (no markdown, just pure JSON):
 [
   {
     "id": "unique-id-1",
-    "title": "SaaS Product Name",
-    "description": "One-liner value proposition",
-    "whyMonetizable": "Recurring revenue reasoning and market demand",
+    "title": "ProductName",
+    "description": "Compelling one-liner value proposition",
+    "whyMonetizable": "Deep analysis: pain point severity, willingness to pay, market size, competition gaps, pricing strategy",
     "difficulty": "beginner",
     "estimatedTimeToMVP": "X weeks",
     "techStack": ["tech1", "tech2"],
-    "potentialRevenue": "$X-$Y MRR",
-    "targetAudience": "Specific B2B or B2C audience",
-    "keyFeatures": ["feature1", "feature2", "feature3"]
+    "potentialRevenue": "$X-$Y MRR (with reasoning)",
+    "targetAudience": "Specific person: Job title at company type facing specific pain",
+    "keyFeatures": ["feature1", "feature2", "feature3", "feature4"]
   }
 ]`;
 
@@ -168,34 +172,56 @@ Return as valid JSON (no markdown code blocks):
 
 export async function generateMockupImage(
   idea: ProjectIdea
-): Promise<string | null> {
+): Promise<{ description: string; imageBase64: string | null }> {
   try {
-    // Use Gemini's model for description generation
-    const model = genAIImage.getGenerativeModel({ model: "gemini-2.0-flash" });
+    // First generate a detailed description
+    const textModel = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
 
-    const prompt = `Create a detailed description of a modern SaaS dashboard UI mockup for "${idea.title}".
-
-The dashboard should include:
-- A clean, professional header with the product logo "${idea.title}" and user avatar
-- A sidebar navigation with icons for: Dashboard, ${idea.keyFeatures.slice(0, 3).join(", ")}, Settings
-- Main content area showing key metrics as cards
-- A data visualization chart or table related to the core functionality
-- Action buttons and call-to-action elements
-- Modern design with rounded corners, subtle shadows, and a color scheme of blues and whites
-
+    const descriptionPrompt = `Create a brief, focused description (2-3 sentences) of what the main dashboard of "${idea.title}" would look like.
+Focus on: the layout, key UI components, and the primary action a user would take.
 Target audience: ${idea.targetAudience}
+Key features to show: ${idea.keyFeatures.slice(0, 3).join(", ")}`;
 
-Describe this mockup in vivid detail so an artist could recreate it.`;
+    const descResult = await textModel.generateContent(descriptionPrompt);
+    const description = descResult.response.text();
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const description = response.text();
+    // Now generate an actual image using Gemini's Imagen model
+    let imageBase64: string | null = null;
 
-    // For now, return the detailed description
-    // In the future, this can be connected to an actual image generation API
-    return description;
+    try {
+      // Use Imagen 3 model for image generation
+      const imageModel = genAIImage.getGenerativeModel({ model: "imagen-3.0-generate-002" });
+
+      const imagePrompt = `A clean, modern SaaS web application dashboard screenshot for "${idea.title}".
+Professional UI design with:
+- Clean sidebar navigation on the left with icons
+- Header bar with user avatar and notifications
+- Main content area with cards showing metrics and data
+- Modern color scheme with blues, whites, and subtle gradients
+- Rounded corners and subtle shadows
+- Clean typography and proper spacing
+Style: Minimalist, professional, high-fidelity UI mockup, dribbble quality, figma design`;
+
+      const imageResult = await imageModel.generateContent(imagePrompt);
+      const response = imageResult.response;
+
+      // Check if we have image data in the response
+      if (response.candidates && response.candidates[0]?.content?.parts) {
+        for (const part of response.candidates[0].content.parts) {
+          if (part.inlineData?.data) {
+            imageBase64 = part.inlineData.data;
+            break;
+          }
+        }
+      }
+    } catch (imageError) {
+      console.error("Image generation failed, falling back to description only:", imageError);
+      // Image generation failed, but we still have the description
+    }
+
+    return { description, imageBase64 };
   } catch (error) {
     console.error("Failed to generate mockup:", error);
-    return null;
+    return { description: "Failed to generate UI mockup description.", imageBase64: null };
   }
 }

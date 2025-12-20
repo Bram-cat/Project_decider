@@ -103,9 +103,32 @@ export function AssetModal({
             <>
               {activeTab === "mockup" && (
                 <div className="space-y-4">
+                  {/* AI Generated Image */}
+                  {assets.uiMockupImage && (
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Badge variant="outline" className="text-green-400 border-green-500/50">
+                          AI Generated UI Mockup
+                        </Badge>
+                      </div>
+                      <Card className="bg-[#313337] border-[#474A50] overflow-hidden">
+                        <CardContent className="p-0">
+                          <div className="relative w-full aspect-video bg-[#1B1C1E] flex items-center justify-center">
+                            <img
+                              src={assets.uiMockupImage}
+                              alt={`UI Mockup for ${idea.title}`}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  )}
+
+                  {/* Description */}
                   <div className="flex items-center justify-between">
                     <Badge variant="outline" className="text-[#B8BBC0] border-[#727780]">
-                      UI Description
+                      {assets.uiMockupImage ? "UI Description" : "UI Mockup Description"}
                     </Badge>
                   </div>
                   <Card className="bg-[#313337] border-[#474A50]">
@@ -115,6 +138,15 @@ export function AssetModal({
                       </p>
                     </CardContent>
                   </Card>
+
+                  {/* Note if no image was generated */}
+                  {!assets.uiMockupImage && (
+                    <div className="p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+                      <p className="text-yellow-400/80 text-sm">
+                        Image generation is available when using the Imagen API. The description above can be used with any image generation tool.
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 

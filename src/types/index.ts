@@ -13,6 +13,7 @@ export interface ProjectIdea {
 
 export interface ProjectAssets {
   uiMockup: string;
+  uiMockupImage?: string; // Base64 encoded image or URL from AI image generation
   readme: string;
   boilerplateCommand: string;
   fileStructure: string;
