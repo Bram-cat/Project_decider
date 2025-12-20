@@ -1,9 +1,12 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
+// For testing: All routes are public
+// To enable auth, uncomment the protected routes below
 const isProtectedRoute = createRouteMatcher([
-  "/dashboard(.*)",
-  "/analyze(.*)",
-  "/project(.*)",
+  // "/dashboard(.*)",
+  // "/analyze(.*)",
+  // "/project(.*)",
+  // "/results(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
