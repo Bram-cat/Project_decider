@@ -21,7 +21,7 @@ export function TechSelector({
   onSelectionChange,
 }: TechSelectorProps) {
   const [expandedCategory, setExpandedCategory] = useState<TechCategory | null>(
-    "frontend"
+    "languages"
   );
 
   const techByCategory = getTechnologiesByCategory();
