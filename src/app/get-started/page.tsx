@@ -1,11 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
+import { Navbar } from "@/components/layout/navbar";
 import { TechSelector } from "@/components/tech-selector";
-import { Button } from "@/components/ui/button";
+
+// Animated gradient orb
+function GradientOrb({ className }: { className?: string }) {
+  return (
+    <motion.div
+      className={`absolute rounded-full blur-3xl opacity-20 ${className}`}
+      animate={{
+        scale: [1, 1.2, 1],
+        opacity: [0.15, 0.25, 0.15],
+      }}
+      transition={{
+        duration: 8,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+    />
+  );
+}
 
 export default function GetStartedPage() {
   const router = useRouter();
@@ -24,7 +41,6 @@ export default function GetStartedPage() {
     setError(null);
 
     try {
-      // Generate ideas based on selected technologies
       const response = await fetch("/api/ideas/generate", {
         method: "POST",
         headers: {
@@ -37,16 +53,15 @@ export default function GetStartedPage() {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to generate ideas");
+        const data = await response.json();
+        throw new Error(data.error || "Failed to generate ideas");
       }
 
       const data = await response.json();
 
-      // Store ideas in sessionStorage
       sessionStorage.setItem("devlaunch_ideas", JSON.stringify(data.ideas));
       sessionStorage.setItem("devlaunch_technologies", JSON.stringify(selectedTech));
 
-      // Navigate to results page
       router.push("/results");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -56,179 +71,208 @@ export default function GetStartedPage() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
-      {/* Header/Navbar */}
-      <header className="relative z-10 px-8 py-6">
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Image
-              src="/Gemini_Generated_Image_luj7yluj7yluj7yl.png"
-              alt="DevLaunch Logo"
-              width={70}
-              height={70}
-              className="rounded-[30px]"
-            />
-          </Link>
+    <div className="min-h-screen bg-black relative">
+      {/* Background elements */}
+      <div className="fixed inset-0 pointer-events-none">
+        <GradientOrb className="w-[600px] h-[600px] bg-purple-500/30 -top-32 -right-32" />
+        <GradientOrb className="w-[500px] h-[500px] bg-cyan-500/20 bottom-0 left-1/4" />
+      </div>
 
-          {/* Navigation Bar */}
-          <nav className="bg-white rounded-[40px] px-6 py-3 flex items-center gap-3">
-            <Link
-              href="/"
-              className="px-5 py-2 rounded-[90px] bg-[#515A6D] text-white text-[24px] font-normal leading-none"
-              style={{ fontFamily: "'BespokeSlab', serif" }}
-            >
-              Home
-            </Link>
-
-            <Link
-              href="/about"
-              className="px-5 py-2 rounded-[90px] bg-[#515A6D] text-white text-[24px] font-normal leading-none"
-              style={{ fontFamily: "'BespokeSlab', serif" }}
-            >
-              About
-            </Link>
-
-            <Link
-              href="/get-started"
-              className="px-5 py-2 rounded-[90px] text-white text-[24px] font-normal leading-none"
-              style={{
-                background: "linear-gradient(0deg, rgba(150, 150, 150, 0.2), rgba(150, 150, 150, 0.2)), #515A6D",
-                fontFamily: "'BespokeSlab', serif",
-              }}
-            >
-              Products
-            </Link>
-          </nav>
-
-          {/* User Avatar Placeholder */}
-          <div className="w-[70px] h-[70px] rounded-full bg-[#D9D9D9] flex items-center justify-center overflow-hidden">
-            <svg
-              className="w-10 h-10 text-gray-600"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
-            </svg>
-          </div>
-        </div>
-      </header>
+      {/* Navbar */}
+      <Navbar />
 
       {/* Main Content */}
-      <main className="max-w-[1200px] mx-auto px-8 py-8">
-        {/* Title Section */}
-        <div className="text-center mb-10">
-          <h1
-            className="text-[48px] text-white font-normal mb-4"
-            style={{ fontFamily: "'BespokeSlab', serif" }}
+      <main className="relative pt-32 pb-20 px-8">
+        <div className="max-w-[1000px] mx-auto">
+          {/* Header */}
+          <motion.div
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
           >
-            Select Your Tech Stack
-          </h1>
-          <p className="text-[#B8BBC0] text-[20px]" style={{ fontFamily: "'BespokeSlab', serif" }}>
-            Choose the technologies you're comfortable with and we'll suggest
-            monetizable SaaS ideas tailored to your skills
-          </p>
-        </div>
-
-        {/* GitHub Username Input (Optional) */}
-        <div className="mb-8">
-          <div className="bg-[#313337] border border-[#474A50] rounded-[20px] p-6">
-            <label
-              className="block text-[#B8BBC0] text-[18px] mb-3"
+            <motion.span
+              className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm mb-6"
               style={{ fontFamily: "'BespokeSlab', serif" }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2 }}
             >
-              GitHub Username (Optional)
-            </label>
-            <p className="text-[#727780] text-[14px] mb-4" style={{ fontFamily: "'BespokeSlab', serif" }}>
-              Add your GitHub username for personalized suggestions based on your repositories
-            </p>
-            <input
-              type="text"
-              value={githubUsername}
-              onChange={(e) => setGithubUsername(e.target.value)}
-              placeholder="e.g., octocat"
-              className="w-full bg-[#1B1C1E] border border-[#474A50] rounded-[10px] px-4 py-3 text-white text-[16px] placeholder:text-[#727780] focus:outline-none focus:border-[#727780]"
+              Step 1 of 2
+            </motion.span>
+            <motion.h1
+              className="text-4xl md:text-5xl text-white font-normal mb-4"
               style={{ fontFamily: "'BespokeSlab', serif" }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              Select Your{" "}
+              <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                Tech Stack
+              </span>
+            </motion.h1>
+            <motion.p
+              className="text-white/50 text-lg max-w-xl mx-auto"
+              style={{ fontFamily: "'BespokeSlab', serif" }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+            >
+              Choose the technologies you&apos;re comfortable with and we&apos;ll suggest
+              monetizable SaaS ideas tailored to your skills
+            </motion.p>
+          </motion.div>
+
+          {/* GitHub Username Input */}
+          <motion.div
+            className="mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <div className="relative p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden group hover:border-white/20 transition-colors">
+              {/* Hover gradient */}
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+              <label
+                className="relative z-10 block text-white text-base mb-2"
+                style={{ fontFamily: "'BespokeSlab', serif" }}
+              >
+                GitHub Username
+                <span className="ml-2 text-white/40 text-sm">(Optional)</span>
+              </label>
+              <p
+                className="relative z-10 text-white/40 text-sm mb-4"
+                style={{ fontFamily: "'BespokeSlab', serif" }}
+              >
+                Add your GitHub username for personalized suggestions based on your repositories
+              </p>
+              <div className="relative z-10 flex items-center gap-3">
+                <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10">
+                  <svg className="w-5 h-5 text-white/40" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                  <span className="text-white/40">github.com/</span>
+                </div>
+                <input
+                  type="text"
+                  value={githubUsername}
+                  onChange={(e) => setGithubUsername(e.target.value)}
+                  placeholder="username"
+                  className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-colors"
+                  style={{ fontFamily: "'BespokeSlab', serif" }}
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Technology Selector */}
+          <motion.div
+            className="mb-10"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+          >
+            <TechSelector
+              selectedTech={selectedTech}
+              onSelectionChange={setSelectedTech}
             />
-          </div>
-        </div>
+          </motion.div>
 
-        {/* Technology Selector */}
-        <div className="mb-10">
-          <TechSelector
-            selectedTech={selectedTech}
-            onSelectionChange={setSelectedTech}
-          />
-        </div>
-
-        {/* Error Message */}
-        {error && (
-          <div className="mb-6 p-4 bg-red-900/50 border border-red-500 rounded-[10px] text-red-300 text-center">
-            {error}
-          </div>
-        )}
-
-        {/* Generate Button */}
-        <div className="flex justify-center">
-          <button
-            onClick={handleGenerate}
-            disabled={isGenerating || selectedTech.length === 0}
-            className="bg-[#D9D9D9] rounded-[60px] px-12 py-4 text-black text-[32px] font-normal leading-none hover:bg-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-4"
-            style={{ fontFamily: "'BespokeSlab', serif" }}
-          >
-            {isGenerating ? (
-              <>
-                <svg
-                  className="animate-spin w-8 h-8"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
-                </svg>
-                Generating Ideas...
-              </>
-            ) : (
-              <>
-                Generate Ideas
-                <svg
-                  className="w-8 h-8"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                  />
-                </svg>
-              </>
+          {/* Error Message */}
+          <AnimatePresence>
+            {error && (
+              <motion.div
+                className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-center"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                {error}
+              </motion.div>
             )}
-          </button>
-        </div>
+          </AnimatePresence>
 
-        {/* Selected Count */}
-        {selectedTech.length > 0 && (
-          <p
-            className="text-center text-[#727780] mt-6 text-[16px]"
-            style={{ fontFamily: "'BespokeSlab', serif" }}
+          {/* Generate Button */}
+          <motion.div
+            className="flex flex-col items-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
           >
-            {selectedTech.length} technolog{selectedTech.length === 1 ? "y" : "ies"} selected
-          </p>
-        )}
+            <motion.button
+              onClick={handleGenerate}
+              disabled={isGenerating || selectedTech.length === 0}
+              className="group relative px-10 py-4 rounded-full bg-white text-black text-xl font-medium overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+              style={{ fontFamily: "'BespokeSlab', serif" }}
+              whileHover={{ scale: selectedTech.length > 0 ? 1.05 : 1 }}
+              whileTap={{ scale: selectedTech.length > 0 ? 0.95 : 1 }}
+            >
+              {/* Animated background */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400"
+                initial={{ x: "-100%" }}
+                whileHover={{ x: "0%" }}
+                transition={{ duration: 0.3 }}
+              />
+
+              <span className="relative z-10 flex items-center gap-3 group-hover:text-white transition-colors duration-300">
+                {isGenerating ? (
+                  <>
+                    <motion.svg
+                      className="w-6 h-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </motion.svg>
+                    Generating Ideas...
+                  </>
+                ) : (
+                  <>
+                    Generate Ideas
+                    <motion.span
+                      className="inline-block"
+                      whileHover={{ x: 5 }}
+                    >
+                      →
+                    </motion.span>
+                  </>
+                )}
+              </span>
+            </motion.button>
+
+            {/* Selected Count */}
+            <AnimatePresence>
+              {selectedTech.length > 0 && (
+                <motion.p
+                  className="mt-6 text-white/40 text-sm"
+                  style={{ fontFamily: "'BespokeSlab', serif" }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                >
+                  {selectedTech.length} technolog{selectedTech.length === 1 ? "y" : "ies"} selected
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
       </main>
     </div>
   );

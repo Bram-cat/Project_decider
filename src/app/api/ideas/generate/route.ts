@@ -8,13 +8,17 @@ export const maxDuration = 60;
 export async function POST(request: Request) {
   try {
     // Check for API key
-    if (!process.env.GOOGLE_GEMINI_API_KEY) {
+    const apiKey = process.env.GOOGLE_GEMINI_API_KEY;
+    if (!apiKey) {
       console.error("GOOGLE_GEMINI_API_KEY is not configured");
       return NextResponse.json(
         { error: "API key not configured. Please add GOOGLE_GEMINI_API_KEY to environment variables." },
         { status: 500 }
       );
     }
+
+    // Log that we have the key (not the key itself)
+    console.log("API Key configured:", apiKey.substring(0, 10) + "...");
 
     const body = await request.json();
     const { technologies, githubUsername, analysis } = body as {
@@ -30,6 +34,8 @@ export async function POST(request: Request) {
       );
     }
 
+    console.log("Generating ideas for technologies:", technologies);
+
     const githubData = analysis ? formatAnalysisForAI(analysis) : undefined;
 
     const ideas = await generateProjectIdeas(
@@ -38,10 +44,14 @@ export async function POST(request: Request) {
       githubData
     );
 
+    console.log("Successfully generated", ideas.length, "ideas");
+
     return NextResponse.json({ ideas });
   } catch (error) {
     console.error("Ideas generation error:", error);
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    const errorStack = error instanceof Error ? error.stack : "";
+    console.error("Error stack:", errorStack);
     return NextResponse.json(
       { error: `Failed to generate project ideas: ${errorMessage}` },
       { status: 500 }
