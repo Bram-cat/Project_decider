@@ -134,37 +134,37 @@ export function TechSelector({
   const categories = Object.keys(techByCategory) as TechCategory[];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6">
       {/* Selected Technologies Display */}
       <AnimatePresence>
         {selectedTech.length > 0 && (
           <motion.div
-            className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/10 via-transparent to-cyan-500/10 border border-white/10"
+            className="p-4 md:p-5 rounded-xl md:rounded-2xl bg-gradient-to-br from-purple-500/10 via-transparent to-cyan-500/10 border border-white/10"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
           >
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-3 md:mb-4">
               <p
-                className="text-white/60 text-sm"
+                className="text-white/60 text-xs md:text-sm"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 Selected ({selectedTech.length})
               </p>
               <button
                 onClick={() => onSelectionChange([])}
-                className="text-white/40 hover:text-white/60 text-sm transition-colors"
+                className="text-white/40 hover:text-white/60 text-xs md:text-sm transition-colors"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 Clear all
               </button>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
               {selectedTech.map((techId) => (
                 <motion.button
                   key={techId}
                   onClick={() => toggleTech(techId)}
-                  className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm transition-all"
+                  className="group flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs md:text-sm transition-all"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -174,7 +174,7 @@ export function TechSelector({
                 >
                   {getTechName(techId)}
                   <svg
-                    className="w-3.5 h-3.5 text-white/40 group-hover:text-white/60 transition-colors"
+                    className="w-3 h-3 md:w-3.5 md:h-3.5 text-white/40 group-hover:text-white/60 transition-colors"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -189,8 +189,8 @@ export function TechSelector({
       </AnimatePresence>
 
       {/* Category Tabs - Horizontal Scrollable */}
-      <div className="relative">
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+      <div className="relative -mx-4 md:mx-0 px-4 md:px-0">
+        <div className="flex gap-1.5 md:gap-2 overflow-x-auto pb-2 scrollbar-hide">
           {categories.map((category) => {
             const isActive = activeCategory === category;
             const count = techByCategory[category].filter((t) =>
@@ -201,7 +201,7 @@ export function TechSelector({
               <motion.button
                 key={category}
                 onClick={() => setActiveCategory(isActive ? null : category)}
-                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${
+                className={`relative flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-2 md:py-2.5 rounded-lg md:rounded-xl whitespace-nowrap transition-all ${
                   isActive
                     ? "bg-white/15 border-white/30 text-white"
                     : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white/80"
@@ -210,12 +210,12 @@ export function TechSelector({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <span className={isActive ? "text-white" : "text-white/50"}>
+                <span className={`${isActive ? "text-white" : "text-white/50"} [&>svg]:w-4 [&>svg]:h-4 md:[&>svg]:w-5 md:[&>svg]:h-5`}>
                   {categoryIcons[category]}
                 </span>
-                <span className="text-sm">{CATEGORY_LABELS[category]}</span>
+                <span className="text-xs md:text-sm">{CATEGORY_LABELS[category]}</span>
                 {count > 0 && (
-                  <span className="ml-1 px-1.5 py-0.5 rounded-full bg-purple-500/30 text-purple-300 text-xs">
+                  <span className="ml-0.5 md:ml-1 px-1.5 py-0.5 rounded-full bg-purple-500/30 text-purple-300 text-[10px] md:text-xs">
                     {count}
                   </span>
                 )}
@@ -230,25 +230,25 @@ export function TechSelector({
         {activeCategory && (
           <motion.div
             key={activeCategory}
-            className="p-6 rounded-2xl bg-white/5 border border-white/10"
+            className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-white/5 border border-white/10"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="p-2 rounded-lg bg-white/10">
+            <div className="flex items-center gap-2 md:gap-3 mb-4 md:mb-5">
+              <div className="p-1.5 md:p-2 rounded-lg bg-white/10 [&>svg]:w-4 [&>svg]:h-4 md:[&>svg]:w-5 md:[&>svg]:h-5">
                 {categoryIcons[activeCategory]}
               </div>
               <div>
                 <h3
-                  className="text-white text-lg"
+                  className="text-white text-base md:text-lg"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                 >
                   {CATEGORY_LABELS[activeCategory]}
                 </h3>
                 <p
-                  className="text-white/40 text-sm"
+                  className="text-white/40 text-xs md:text-sm"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                 >
                   {techByCategory[activeCategory].length} technologies
@@ -256,14 +256,14 @@ export function TechSelector({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-3">
               {techByCategory[activeCategory].map((tech, index) => {
                 const isSelected = selectedTech.includes(tech.id);
                 return (
                   <motion.button
                     key={tech.id}
                     onClick={() => toggleTech(tech.id)}
-                    className={`relative p-3 rounded-xl text-left transition-all overflow-hidden ${
+                    className={`relative p-2.5 md:p-3 rounded-lg md:rounded-xl text-left transition-all overflow-hidden ${
                       isSelected
                         ? "bg-gradient-to-br from-purple-500/30 to-cyan-500/30 border-purple-500/50 text-white"
                         : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white hover:border-white/20"
@@ -277,16 +277,16 @@ export function TechSelector({
                   >
                     {isSelected && (
                       <motion.div
-                        className="absolute top-2 right-2"
+                        className="absolute top-1.5 md:top-2 right-1.5 md:right-2"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                       >
-                        <svg className="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       </motion.div>
                     )}
-                    <span className="text-sm font-medium block truncate pr-5">
+                    <span className="text-xs md:text-sm font-medium block truncate pr-4 md:pr-5">
                       {tech.name}
                     </span>
                   </motion.button>
@@ -300,17 +300,17 @@ export function TechSelector({
       {/* Quick Select Hint */}
       {!activeCategory && (
         <motion.div
-          className="text-center py-12"
+          className="text-center py-8 md:py-12"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
-            <svg className="w-8 h-8 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center">
+            <svg className="w-6 h-6 md:w-8 md:h-8 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
           </div>
           <p
-            className="text-white/40 text-base"
+            className="text-white/40 text-sm md:text-base"
             style={{ fontFamily: "'BespokeSlab', serif" }}
           >
             Select a category above to choose technologies

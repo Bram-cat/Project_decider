@@ -44,19 +44,19 @@ function FeatureItem({
       transition={{ delay, duration: 0.5 }}
     >
       <motion.div
-        className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center"
+        className="w-14 h-14 md:w-20 md:h-20 mx-auto mb-4 md:mb-6 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center [&>svg]:w-7 [&>svg]:h-7 md:[&>svg]:w-10 md:[&>svg]:h-10"
         whileHover={{ scale: 1.1, rotate: 5 }}
       >
         {icon}
       </motion.div>
       <h3
-        className="text-xl text-white font-normal mb-3"
+        className="text-lg md:text-xl text-white font-normal mb-2 md:mb-3"
         style={{ fontFamily: "'BespokeSlab', serif" }}
       >
         {title}
       </h3>
       <p
-        className="text-white/50 text-base leading-relaxed"
+        className="text-white/50 text-sm md:text-base leading-relaxed"
         style={{ fontFamily: "'BespokeSlab', serif" }}
       >
         {description}
@@ -69,27 +69,27 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-black relative">
       {/* Background elements */}
-      <div className="fixed inset-0 pointer-events-none">
-        <GradientOrb className="w-[700px] h-[700px] bg-purple-500/30 -top-48 left-1/4" />
-        <GradientOrb className="w-[500px] h-[500px] bg-cyan-500/20 bottom-0 -right-32" />
-        <GradientOrb className="w-[400px] h-[400px] bg-pink-500/20 top-1/2 -left-32" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <GradientOrb className="w-[350px] h-[350px] md:w-[700px] md:h-[700px] bg-purple-500/30 -top-24 md:-top-48 left-1/4" />
+        <GradientOrb className="w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/20 bottom-0 -right-16 md:-right-32" />
+        <GradientOrb className="w-[200px] h-[200px] md:w-[400px] md:h-[400px] bg-pink-500/20 top-1/2 -left-16 md:-left-32" />
       </div>
 
       {/* Navbar */}
       <Navbar />
 
       {/* Main Content */}
-      <main className="relative pt-32 pb-20 px-8">
+      <main className="relative pt-24 md:pt-32 pb-16 md:pb-20 px-4 md:px-8">
         <div className="max-w-[1200px] mx-auto">
           {/* Hero Section */}
           <motion.div
-            className="text-center mb-24"
+            className="text-center mb-12 md:mb-24"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
             <motion.span
-              className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm mb-6"
+              className="inline-block px-3 md:px-4 py-1 md:py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-xs md:text-sm mb-4 md:mb-6"
               style={{ fontFamily: "'BespokeSlab', serif" }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -98,7 +98,7 @@ export default function AboutPage() {
               About Us
             </motion.span>
             <motion.h1
-              className="text-5xl md:text-7xl text-white font-normal mb-6"
+              className="text-3xl sm:text-4xl md:text-7xl text-white font-normal mb-4 md:mb-6"
               style={{ fontFamily: "'BespokeSlab', serif" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function AboutPage() {
               </span>
             </motion.h1>
             <motion.p
-              className="text-xl md:text-2xl text-white/50 max-w-2xl mx-auto leading-relaxed"
+              className="text-base md:text-xl lg:text-2xl text-white/50 max-w-2xl mx-auto leading-relaxed px-2"
               style={{ fontFamily: "'BespokeSlab', serif" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ export default function AboutPage() {
 
           {/* Hero Image Section */}
           <motion.div
-            className="relative mb-32 rounded-3xl overflow-hidden border border-white/10"
+            className="relative mb-16 md:mb-32 rounded-2xl md:rounded-3xl overflow-hidden border border-white/10"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -141,9 +141,9 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
               {/* Text overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
+              <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 lg:p-12">
                 <motion.h2
-                  className="text-3xl md:text-4xl text-white font-normal mb-3"
+                  className="text-xl sm:text-2xl md:text-4xl text-white font-normal mb-2 md:mb-3"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -153,7 +153,7 @@ export default function AboutPage() {
                   Built for Developers, by Developers
                 </motion.h2>
                 <motion.p
-                  className="text-white/60 text-lg max-w-2xl"
+                  className="text-white/60 text-sm md:text-lg max-w-2xl"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -167,9 +167,9 @@ export default function AboutPage() {
           </motion.div>
 
           {/* Mission Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-32">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-16 md:mb-32">
             <motion.div
-              className="group relative p-10 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
+              className="group relative p-6 md:p-10 rounded-2xl md:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -179,21 +179,21 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <motion.div
-                className="relative z-10 w-16 h-16 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center mb-6"
+                className="relative z-10 w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center mb-4 md:mb-6"
                 whileHover={{ scale: 1.1, rotate: 5 }}
               >
-                <svg className="w-8 h-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-6 h-6 md:w-8 md:h-8 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </motion.div>
               <h2
-                className="relative z-10 text-3xl text-white font-normal mb-4"
+                className="relative z-10 text-xl md:text-3xl text-white font-normal mb-3 md:mb-4"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 Our Mission
               </h2>
               <p
-                className="relative z-10 text-white/50 text-lg leading-relaxed"
+                className="relative z-10 text-white/50 text-sm md:text-lg leading-relaxed"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 We believe every developer has the potential to build something
@@ -204,7 +204,7 @@ export default function AboutPage() {
             </motion.div>
 
             <motion.div
-              className="group relative p-10 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
+              className="group relative p-6 md:p-10 rounded-2xl md:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -214,21 +214,21 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <motion.div
-                className="relative z-10 w-16 h-16 rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center mb-6"
+                className="relative z-10 w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center mb-4 md:mb-6"
                 whileHover={{ scale: 1.1, rotate: 5 }}
               >
-                <svg className="w-8 h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-6 h-6 md:w-8 md:h-8 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                 </svg>
               </motion.div>
               <h2
-                className="relative z-10 text-3xl text-white font-normal mb-4"
+                className="relative z-10 text-xl md:text-3xl text-white font-normal mb-3 md:mb-4"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 How It Works
               </h2>
               <p
-                className="relative z-10 text-white/50 text-lg leading-relaxed"
+                className="relative z-10 text-white/50 text-sm md:text-lg leading-relaxed"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
               >
                 Simply select the technologies you know, and our AI analyzes market
@@ -241,13 +241,13 @@ export default function AboutPage() {
 
           {/* Features Section */}
           <motion.div
-            className="mb-32"
+            className="mb-16 md:mb-32"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
             <motion.h2
-              className="text-4xl md:text-5xl text-white font-normal text-center mb-16"
+              className="text-2xl sm:text-3xl md:text-5xl text-white font-normal text-center mb-10 md:mb-16"
               style={{ fontFamily: "'BespokeSlab', serif" }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -259,7 +259,7 @@ export default function AboutPage() {
               </span>
             </motion.h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
               <FeatureItem
                 delay={0}
                 icon={
@@ -297,7 +297,7 @@ export default function AboutPage() {
 
           {/* CTA Section */}
           <motion.div
-            className="relative p-12 md:p-16 rounded-[40px] bg-gradient-to-br from-white/10 via-white/5 to-transparent border border-white/10 backdrop-blur-sm overflow-hidden"
+            className="relative p-8 md:p-12 lg:p-16 rounded-3xl md:rounded-[40px] bg-gradient-to-br from-white/10 via-white/5 to-transparent border border-white/10 backdrop-blur-sm overflow-hidden"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -308,7 +308,7 @@ export default function AboutPage() {
 
             <div className="relative z-10 text-center">
               <motion.h2
-                className="text-4xl md:text-5xl text-white font-normal mb-6"
+                className="text-2xl sm:text-3xl md:text-5xl text-white font-normal mb-4 md:mb-6"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -318,7 +318,7 @@ export default function AboutPage() {
                 Ready to Launch Your SaaS?
               </motion.h2>
               <motion.p
-                className="text-xl text-white/50 mb-10 max-w-lg mx-auto"
+                className="text-base md:text-xl text-white/50 mb-8 md:mb-10 max-w-lg mx-auto"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -336,7 +336,7 @@ export default function AboutPage() {
               >
                 <Link href="/get-started">
                   <motion.button
-                    className="group relative px-10 py-5 rounded-full bg-white text-black text-xl font-medium overflow-hidden"
+                    className="w-full sm:w-auto group relative px-8 md:px-10 py-4 md:py-5 rounded-full bg-white text-black text-lg md:text-xl font-medium overflow-hidden"
                     style={{ fontFamily: "'BespokeSlab', serif" }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -359,8 +359,8 @@ export default function AboutPage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative border-t border-white/10 py-12 px-8">
-        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="relative border-t border-white/10 py-8 md:py-12 px-4 md:px-8">
+        <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
           <motion.p
             className="text-white/40 text-sm"
             style={{ fontFamily: "'BespokeSlab', serif" }}

@@ -54,28 +54,28 @@ export default function ResultsPage() {
   return (
     <div className="min-h-screen bg-black relative">
       {/* Background elements */}
-      <div className="fixed inset-0 pointer-events-none">
-        <GradientOrb className="w-[600px] h-[600px] bg-green-500/20 -top-32 -left-32" />
-        <GradientOrb className="w-[800px] h-[800px] bg-purple-500/20 top-1/2 -right-64" />
-        <GradientOrb className="w-[500px] h-[500px] bg-cyan-500/20 bottom-0 left-1/3" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <GradientOrb className="w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-green-500/20 -top-16 md:-top-32 -left-16 md:-left-32" />
+        <GradientOrb className="w-[400px] h-[400px] md:w-[800px] md:h-[800px] bg-purple-500/20 top-1/2 -right-32 md:-right-64" />
+        <GradientOrb className="w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/20 bottom-0 left-1/3" />
       </div>
 
       {/* Navbar */}
       <Navbar />
 
       {/* Main Content */}
-      <main className="relative pt-32 pb-20 px-8">
+      <main className="relative pt-24 md:pt-32 pb-16 md:pb-20 px-4 md:px-8">
         <div className="max-w-[1400px] mx-auto">
           {/* Header */}
           <motion.div
-            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+            className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-8 md:mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
             <div>
               <motion.span
-                className="inline-block px-4 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm mb-4"
+                className="inline-block px-3 md:px-4 py-1 md:py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs md:text-sm mb-3 md:mb-4"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -84,7 +84,7 @@ export default function ResultsPage() {
                 {isLoading ? "Generating..." : `${ideas.length} Ideas Generated`}
               </motion.span>
               <motion.h1
-                className="text-4xl md:text-5xl text-white font-normal mb-3"
+                className="text-2xl sm:text-3xl md:text-5xl text-white font-normal mb-2 md:mb-3"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ export default function ResultsPage() {
                 </span>
               </motion.h1>
               <motion.p
-                className="text-white/50 text-lg"
+                className="text-white/50 text-sm md:text-lg"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function ResultsPage() {
 
             <motion.button
               onClick={handleNewSearch}
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/10 text-white text-base hover:bg-white/10 hover:border-white/20 transition-all"
+              className="flex items-center justify-center gap-2 px-5 md:px-6 py-2.5 md:py-3 rounded-full bg-white/5 border border-white/10 text-white text-sm md:text-base hover:bg-white/10 hover:border-white/20 transition-all w-full sm:w-auto"
               style={{ fontFamily: "'BespokeSlab', serif" }}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -129,23 +129,23 @@ export default function ResultsPage() {
           <AnimatePresence>
             {!isLoading && technologies.length > 0 && (
               <motion.div
-                className="mb-10 p-5 rounded-2xl bg-white/5 border border-white/10"
+                className="mb-6 md:mb-10 p-4 md:p-5 rounded-xl md:rounded-2xl bg-white/5 border border-white/10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ delay: 0.5 }}
               >
                 <p
-                  className="text-white/40 text-sm mb-3"
+                  className="text-white/40 text-xs md:text-sm mb-2 md:mb-3"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                 >
                   Selected Technologies
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
                   {technologies.map((tech, index) => (
                     <motion.span
                       key={tech}
-                      className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-sm"
+                      className="px-2.5 md:px-3 py-1 md:py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs md:text-sm"
                       style={{ fontFamily: "'BespokeSlab', serif" }}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -161,7 +161,7 @@ export default function ResultsPage() {
 
           {/* Project Cards Grid */}
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <motion.div
                   key={i}
@@ -174,7 +174,7 @@ export default function ResultsPage() {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {ideas.map((idea, index) => (
                 <motion.div
                   key={idea.id}
@@ -192,18 +192,18 @@ export default function ResultsPage() {
           <AnimatePresence>
             {!isLoading && ideas.length === 0 && (
               <motion.div
-                className="text-center py-20"
+                className="text-center py-12 md:py-20 px-4"
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
               >
                 <motion.div
-                  className="w-24 h-24 mx-auto mb-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
+                  className="w-16 h-16 md:w-24 md:h-24 mx-auto mb-6 md:mb-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center"
                   animate={{ rotate: [0, 10, -10, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
                   <svg
-                    className="w-12 h-12 text-white/30"
+                    className="w-8 h-8 md:w-12 md:h-12 text-white/30"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -217,20 +217,20 @@ export default function ResultsPage() {
                   </svg>
                 </motion.div>
                 <h2
-                  className="text-2xl text-white font-normal mb-3"
+                  className="text-xl md:text-2xl text-white font-normal mb-2 md:mb-3"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                 >
                   No Ideas Generated
                 </h2>
                 <p
-                  className="text-white/50 text-lg mb-8"
+                  className="text-white/50 text-sm md:text-lg mb-6 md:mb-8"
                   style={{ fontFamily: "'BespokeSlab', serif" }}
                 >
                   Something went wrong. Please try again with different technologies.
                 </p>
                 <Link href="/get-started">
                   <motion.button
-                    className="px-8 py-3 rounded-full bg-white text-black text-lg font-medium"
+                    className="w-full sm:w-auto px-6 md:px-8 py-2.5 md:py-3 rounded-full bg-white text-black text-base md:text-lg font-medium"
                     style={{ fontFamily: "'BespokeSlab', serif" }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

@@ -91,10 +91,10 @@ function FeatureCard({
 }) {
   return (
     <motion.div
-      className="group relative p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
+      className="group relative p-5 md:p-8 rounded-2xl md:rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm overflow-hidden"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay }}
       whileHover={{ y: -5, borderColor: "rgba(255,255,255,0.2)" }}
     >
@@ -105,7 +105,7 @@ function FeatureCard({
 
       {/* Icon */}
       <motion.div
-        className="relative z-10 w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center mb-6"
+        className="relative z-10 w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-white/10 flex items-center justify-center mb-4 md:mb-6"
         whileHover={{ scale: 1.1, rotate: 5 }}
       >
         {icon}
@@ -113,13 +113,13 @@ function FeatureCard({
 
       {/* Content */}
       <h3
-        className="relative z-10 text-xl text-white font-medium mb-3"
+        className="relative z-10 text-lg md:text-xl text-white font-medium mb-2 md:mb-3"
         style={{ fontFamily: "'BespokeSlab', serif" }}
       >
         {title}
       </h3>
       <p
-        className="relative z-10 text-white/50 text-base leading-relaxed"
+        className="relative z-10 text-white/50 text-sm md:text-base leading-relaxed"
         style={{ fontFamily: "'BespokeSlab', serif" }}
       >
         {description}
@@ -142,10 +142,10 @@ export default function HomePage() {
   return (
     <div ref={containerRef} className="min-h-screen bg-black relative">
       {/* Background elements */}
-      <div className="fixed inset-0 pointer-events-none">
-        <GradientOrb className="w-[600px] h-[600px] bg-purple-500/30 -top-32 -left-32" />
-        <GradientOrb className="w-[800px] h-[800px] bg-blue-500/20 top-1/3 -right-64" />
-        <GradientOrb className="w-[500px] h-[500px] bg-cyan-500/20 bottom-0 left-1/4" />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <GradientOrb className="w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-purple-500/30 -top-16 md:-top-32 -left-16 md:-left-32" />
+        <GradientOrb className="w-[400px] h-[400px] md:w-[800px] md:h-[800px] bg-blue-500/20 top-1/3 -right-32 md:-right-64" />
+        <GradientOrb className="w-[250px] h-[250px] md:w-[500px] md:h-[500px] bg-cyan-500/20 bottom-0 left-1/4" />
         <FloatingParticles />
       </div>
 
@@ -154,7 +154,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <motion.section
-        className="relative min-h-screen flex items-center justify-center pt-24 px-8"
+        className="relative min-h-screen flex items-center justify-center pt-20 md:pt-24 px-4 md:px-8"
         style={{ opacity: heroOpacity, scale: heroScale, y: heroY }}
       >
         <div className="max-w-[1400px] mx-auto text-center">
@@ -181,7 +181,7 @@ export default function HomePage() {
           {/* Main Headline */}
           <AnimatedText
             text="Turn Your Skills Into"
-            className="text-5xl md:text-7xl lg:text-8xl text-white font-normal leading-tight"
+            className="text-3xl sm:text-4xl md:text-7xl lg:text-8xl text-white font-normal leading-tight"
             delay={0.2}
           />
           <motion.div
@@ -192,12 +192,12 @@ export default function HomePage() {
           >
             <AnimatedText
               text="Revenue"
-              className="text-5xl md:text-7xl lg:text-8xl font-normal leading-tight bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
+              className="text-3xl sm:text-4xl md:text-7xl lg:text-8xl font-normal leading-tight bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent"
               delay={0.6}
             />
             {/* Underline animation */}
             <motion.div
-              className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 rounded-full"
+              className="absolute -bottom-1 md:-bottom-2 left-0 right-0 h-0.5 md:h-1 bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 rounded-full"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.2, duration: 0.8, ease: "easeOut" }}
@@ -206,7 +206,7 @@ export default function HomePage() {
 
           {/* Subtitle */}
           <motion.p
-            className="mt-8 text-xl md:text-2xl text-white/50 max-w-2xl mx-auto leading-relaxed"
+            className="mt-6 md:mt-8 text-base sm:text-lg md:text-2xl text-white/50 max-w-2xl mx-auto leading-relaxed px-4"
             style={{ fontFamily: "'BespokeSlab', serif" }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -218,14 +218,14 @@ export default function HomePage() {
 
           {/* CTA Buttons */}
           <motion.div
-            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="mt-8 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.6 }}
           >
-            <Link href="/get-started">
+            <Link href="/get-started" className="w-full sm:w-auto">
               <motion.button
-                className="group relative px-8 py-4 rounded-full bg-white text-black text-lg font-medium overflow-hidden"
+                className="w-full sm:w-auto group relative px-6 md:px-8 py-3.5 md:py-4 rounded-full bg-white text-black text-base md:text-lg font-medium overflow-hidden"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -249,9 +249,9 @@ export default function HomePage() {
               </motion.button>
             </Link>
 
-            <Link href="/about">
+            <Link href="/about" className="w-full sm:w-auto">
               <motion.button
-                className="px-8 py-4 rounded-full bg-transparent border border-white/20 text-white text-lg font-medium hover:bg-white/5 transition-colors"
+                className="w-full sm:w-auto px-6 md:px-8 py-3.5 md:py-4 rounded-full bg-transparent border border-white/20 text-white text-base md:text-lg font-medium hover:bg-white/5 transition-colors"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 whileHover={{ scale: 1.05, borderColor: "rgba(255,255,255,0.4)" }}
                 whileTap={{ scale: 0.95 }}
@@ -263,7 +263,7 @@ export default function HomePage() {
 
           {/* Scroll indicator */}
           <motion.div
-            className="absolute bottom-12 left-1/2 -translate-x-1/2"
+            className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 hidden sm:block"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
@@ -284,24 +284,24 @@ export default function HomePage() {
       </motion.section>
 
       {/* Features Section */}
-      <section className="relative py-32 px-8">
+      <section className="relative py-16 md:py-32 px-4 md:px-8">
         <div className="max-w-[1400px] mx-auto">
           {/* Section Header */}
           <motion.div
-            className="text-center mb-20"
+            className="text-center mb-12 md:mb-20"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <motion.span
-              className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm mb-6"
+              className="inline-block px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm mb-4 md:mb-6"
               style={{ fontFamily: "'BespokeSlab', serif" }}
             >
-              Why DevLaunch
+              Why SaaSpark
             </motion.span>
             <h2
-              className="text-4xl md:text-5xl text-white font-normal"
+              className="text-2xl sm:text-3xl md:text-5xl text-white font-normal"
               style={{ fontFamily: "'BespokeSlab', serif" }}
             >
               Everything you need to{" "}
@@ -312,7 +312,7 @@ export default function HomePage() {
           </motion.div>
 
           {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             <FeatureCard
               delay={0}
               icon={
@@ -378,10 +378,10 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-32 px-8">
+      <section className="relative py-16 md:py-32 px-4 md:px-8">
         <div className="max-w-[900px] mx-auto">
           <motion.div
-            className="relative p-12 md:p-16 rounded-[40px] bg-gradient-to-br from-white/10 via-white/5 to-transparent border border-white/10 backdrop-blur-sm overflow-hidden"
+            className="relative p-8 md:p-12 lg:p-16 rounded-3xl md:rounded-[40px] bg-gradient-to-br from-white/10 via-white/5 to-transparent border border-white/10 backdrop-blur-sm overflow-hidden"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -392,7 +392,7 @@ export default function HomePage() {
 
             <div className="relative z-10 text-center">
               <motion.h2
-                className="text-4xl md:text-5xl text-white font-normal mb-6"
+                className="text-2xl sm:text-3xl md:text-5xl text-white font-normal mb-4 md:mb-6"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -402,14 +402,14 @@ export default function HomePage() {
                 Ready to build your SaaS?
               </motion.h2>
               <motion.p
-                className="text-xl text-white/50 mb-10 max-w-lg mx-auto"
+                className="text-base md:text-xl text-white/50 mb-8 md:mb-10 max-w-lg mx-auto"
                 style={{ fontFamily: "'BespokeSlab', serif" }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
               >
-                Join developers who&apos;ve discovered their next profitable project with DevLaunch.
+                Join developers who&apos;ve discovered their next profitable project with SaaSpark.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -419,7 +419,7 @@ export default function HomePage() {
               >
                 <Link href="/get-started">
                   <motion.button
-                    className="group relative px-10 py-5 rounded-full bg-white text-black text-xl font-medium overflow-hidden"
+                    className="group relative px-8 md:px-10 py-4 md:py-5 rounded-full bg-white text-black text-lg md:text-xl font-medium overflow-hidden"
                     style={{ fontFamily: "'BespokeSlab', serif" }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -442,8 +442,8 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative border-t border-white/10 py-12 px-8">
-        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="relative border-t border-white/10 py-8 md:py-12 px-4 md:px-8">
+        <div className="max-w-[1400px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
           <motion.p
             className="text-white/40 text-sm"
             style={{ fontFamily: "'BespokeSlab', serif" }}
